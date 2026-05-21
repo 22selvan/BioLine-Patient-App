@@ -1,0 +1,9 @@
+Defect ID,Test ID,Module,Defect Description,Severity,Priority,Status,Found Date,Resolved Date,Found By,Assigned To,Root Cause,Steps to Reproduce,Expected Result,Actual Result,Fix Description,Retest Status,Comments
+DEF001,,,,,,,,,,,,"Example: 
+1. Navigate to login
+2. Enter credentials
+3. Click submit",User logged in,Error thrown,,,Sample defect entry
+DEF002,,,,,,,,,,,,,,,,,
+DEF003,,,,,,,,,,,,,,,,,
+DEF004,,,,,,,,,,,,,,,,,
+DEF005,,,,,,,,,,,,,,,,,

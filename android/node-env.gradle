@@ -1,0 +1,67 @@
+/**
+ * Resolves node/npx when Gradle runs without nvm/Homebrew on PATH (common on macOS).
+ * Override anytime with NODE_BINARY=/full/path/to/node
+ */
+ext.resolveNodeBinary = {
+    def nodeEnv = System.getenv("NODE_BINARY")
+    if (nodeEnv != null && !nodeEnv.isEmpty()) {
+        return nodeEnv
+    }
+
+    def candidates = []
+    def home = System.getenv("HOME") ?: ""
+    def nvmDir = new File("${home}/.nvm/versions/node")
+    if (nvmDir.exists()) {
+        nvmDir.listFiles()
+            ?.findAll { it.isDirectory() }
+            ?.sort()
+            ?.reverse()
+            ?.each { ver -> candidates.add(new File(ver, "bin/node").absolutePath) }
+    }
+    candidates.add("/opt/homebrew/bin/node")
+    candidates.add("/usr/local/bin/node")
+
+    for (path in candidates) {
+        if (new File(path).exists()) {
+            return path
+        }
+    }
+
+    try {
+        def proc = ["bash", "-l", "-c", "command -v node"].execute()
+        proc.waitFor()
+        if (proc.exitValue() == 0) {
+            def resolved = proc.text.trim()
+            if (!resolved.isEmpty()) {
+                return resolved
+            }
+        }
+    } catch (ignored) {
+        // fall through
+    }
+
+    return "node"
+}
+
+ext.resolveNpxBinary = {
+    def node = ext.resolveNodeBinary()
+    def npxSibling = new File(new File(node).parent, "npx")
+    if (npxSibling.exists()) {
+        return npxSibling.absolutePath
+    }
+
+    try {
+        def proc = ["bash", "-l", "-c", "command -v npx"].execute()
+        proc.waitFor()
+        if (proc.exitValue() == 0) {
+            def resolved = proc.text.trim()
+            if (!resolved.isEmpty()) {
+                return resolved
+            }
+        }
+    } catch (ignored) {
+        // fall through
+    }
+
+    return "npx"
+}

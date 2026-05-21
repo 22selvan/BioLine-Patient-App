@@ -1,0 +1,22 @@
+Sprint/Phase,Module,Total Test Cases,Executed,Passed,Failed,Blocked,Not Started,Pass %,Fail %,Start Date,End Date,Status,Comments
+Phase 1,Authentication,18,0,0,0,0,18,0%,0%,,,Not Started,Login signup OTP flows
+Phase 1,Password Management,6,0,0,0,0,6,0%,0%,,,Not Started,Forgot/Create password
+Phase 2,Booking Flow,28,0,0,0,0,28,0%,0%,,,Not Started,Test/package selection and booking
+Phase 2,Cart Management,8,0,0,0,0,8,0%,0%,,,Not Started,Shopping cart operations
+Phase 2,Payment Processing,5,0,0,0,0,5,0%,0%,,,Not Started,Payment gateway integration
+Phase 3,Appointment Scheduling,7,0,0,0,0,7,0%,0%,,,Not Started,Date time slot selection
+Phase 3,Address Management,13,0,0,0,0,13,0%,0%,,,Not Started,Address CRUD operations
+Phase 3,Location Services,7,0,0,0,0,7,0%,0%,,,Not Started,Map and geolocation
+Phase 4,Profile Management,8,0,0,0,0,8,0%,0%,,,Not Started,User profile operations
+Phase 4,Member Management,12,0,0,0,0,12,0%,0%,,,Not Started,Family member CRUD
+Phase 5,Common Components,18,0,0,0,0,18,0%,0%,,,Not Started,Reusable UI components
+Phase 5,Search and Filter,6,0,0,0,0,6,0%,0%,,,Not Started,Search functionality
+Phase 6,Notifications,3,0,0,0,0,3,0%,0%,,,Not Started,Push notifications
+Phase 6,Settings,5,0,0,0,0,5,0%,0%,,,Not Started,App settings
+Phase 7,Reports and Trends,6,0,0,0,0,6,0%,0%,,,Not Started,PDF and health trends
+Phase 7,File Operations,4,0,0,0,0,4,0%,0%,,,Not Started,Upload download
+Phase 8,Utilities,5,0,0,0,0,5,0%,0%,,,Not Started,Helper functions
+Phase 8,Context and State,8,0,0,0,0,8,0%,0%,,,Not Started,Redux and Context
+Phase 9,Network Handling,3,0,0,0,0,3,0%,0%,,,Not Started,Offline online handling
+Phase 9,Integration Tests,10,0,0,0,0,10,0%,0%,,,Not Started,End to end flows
+Total,,180,0,0,0,0,180,0%,0%,,,Not Started,Complete test suite

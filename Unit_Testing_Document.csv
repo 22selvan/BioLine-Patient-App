@@ -1,0 +1,255 @@
+Test ID,Module/Component,Function/Method,Test Case Description,Test Type,Priority,Status,Pre-Conditions,Test Steps,Expected Result,Actual Result,Tester,Date,Comments,Dependencies
+TC001,LoginScreen,handleLogin,Valid credentials login,Unit,High,Not Started,User has valid credentials,"1. Enter valid phone/email
+2. Enter valid password
+3. Click login button",User logged in successfully and navigated to home screen,,,,,Authentication API
+TC002,LoginScreen,handleLogin,Invalid credentials,Unit,High,Not Started,User enters invalid data,"1. Enter invalid phone/email
+2. Enter wrong password
+3. Click login button",Error message displayed - Invalid credentials,,,,,Authentication API
+TC003,LoginScreen,validateInput,Empty phone field validation,Unit,High,Not Started,User on login screen,"1. Leave phone field empty
+2. Click login button",Validation error shown - Phone is required,,,,,None
+TC004,LoginScreen,validateInput,Invalid phone format,Unit,High,Not Started,User on login screen,"1. Enter invalid phone format
+2. Click login button",Validation error shown - Invalid phone format,,,,,None
+TC005,LoginScreen,togglePasswordVisibility,Password visibility toggle,Unit,Medium,Not Started,Password entered,"1. Enter password
+2. Click eye icon",Password text becomes visible/hidden,,,,,None
+TC006,SignUpWithOtpScreen,sendOTP,Send OTP successfully,Unit,High,Not Started,Valid phone number entered,"1. Enter valid phone
+2. Click send OTP button",OTP sent successfully message shown,,,,,OTP Service API
+TC007,SignUpWithOtpScreen,sendOTP,Send OTP to invalid number,Unit,High,Not Started,Invalid phone number entered,"1. Enter invalid phone
+2. Click send OTP button",Error message shown - Invalid phone number,,,,,OTP Service API
+TC008,SignUpWithOtpScreen,validatePhone,Phone number validation,Unit,High,Not Started,User on signup screen,"1. Enter phone number
+2. Validate format",Valid format returns true invalid returns false,,,,,None
+TC009,OtpVerification,verifyOTP,Valid OTP verification,Unit,High,Not Started,OTP sent to phone,"1. Enter correct 6-digit OTP
+2. Click verify button",OTP verified successfully navigate to next screen,,,,,OTP Verification API
+TC010,OtpVerification,verifyOTP,Invalid OTP verification,Unit,High,Not Started,OTP sent to phone,"1. Enter incorrect OTP
+2. Click verify button",Error message shown - Invalid OTP,,,,,OTP Verification API
+TC011,OtpVerification,verifyOTP,Expired OTP,Unit,High,Not Started,OTP expired (>5 mins),"1. Enter OTP after expiry
+2. Click verify button",Error message shown - OTP expired,,,,,OTP Verification API
+TC012,OtpVerification,resendOTP,Resend OTP functionality,Unit,Medium,Not Started,User on OTP screen,"1. Click resend OTP button
+2. Wait for response",New OTP sent successfully message shown,,,,,OTP Service API
+TC013,OtpScreenNonLinkScreen,handleOTPInput,OTP input field validation,Unit,High,Not Started,User on OTP screen,"1. Enter numbers in OTP fields
+2. Auto-focus next field",Each field accepts 1 digit moves to next field,,,,,None
+TC014,ForgotPasswordScreen,sendResetLink,Send password reset OTP,Unit,High,Not Started,Valid email/phone entered,"1. Enter registered email/phone
+2. Click send button",Reset OTP sent successfully,,,,,Password Reset API
+TC015,ForgotPasswordScreen,validateEmail,Email validation,Unit,Medium,Not Started,User on forgot password screen,"1. Enter email address
+2. Validate format",Valid email format returns true,,,,,None
+TC016,CreatePasswordScreen,validatePassword,Password strength validation,Unit,High,Not Started,User creating new password,"1. Enter weak password
+2. Check validation",Error shown - Password must be 8+ chars with special char,,,,,None
+TC017,CreatePasswordScreen,validatePassword,Password match validation,Unit,High,Not Started,User confirming password,"1. Enter password
+2. Enter different confirm password",Error shown - Passwords do not match,,,,,None
+TC018,CreatePasswordScreen,handlePasswordCreate,Create new password,Unit,High,Not Started,Valid password entered,"1. Enter valid password
+2. Confirm password
+3. Click submit",Password created successfully user logged in,,,,,Create Password API
+TC019,HomeScreen,fetchUserData,Load user dashboard data,Unit,High,Not Started,User authenticated,"1. Navigate to home screen
+2. Load user data",User info packages tests displayed,,,,,User API Dashboard API
+TC020,HomeScreen,handleNotificationPress,Navigate to notifications,Unit,Medium,Not Started,User on home screen,"1. Click notification icon
+2. Navigate",Notification screen opened,,,,,None
+TC021,HomeScreen,searchTests,Search for tests/packages,Unit,High,Not Started,User on home screen,"1. Enter search term
+2. Search tests",Matching tests/packages displayed,,,,,Search API
+TC022,BookingScreen,selectTest,Select individual test,Unit,High,Not Started,Tests list displayed,"1. Browse tests
+2. Select test checkbox",Test added to cart count updated,,,,,None
+TC023,BookingScreen,selectPackage,Select test package,Unit,High,Not Started,Packages list displayed,"1. Browse packages
+2. Click package",Package details shown add to cart option,,,,,None
+TC024,BookingScreen,addToCart,Add test to cart,Unit,High,Not Started,Test/package selected,"1. Select test
+2. Click add to cart",Item added to cart cart count updated,,,,,Cart API
+TC025,BookingScreen,removeFromCart,Remove test from cart,Unit,High,Not Started,Test in cart,"1. View cart
+2. Click remove button",Item removed from cart cart count decremented,,,,,Cart API
+TC026,BookingScreen,validateCart,Empty cart validation,Unit,Medium,Not Started,User clicks checkout with empty cart,"1. Clear cart
+2. Click proceed to checkout",Error shown - Cart is empty,,,,,None
+TC027,BookingSummaryScreen,displayCartSummary,Display booking summary,Unit,High,Not Started,Tests added to cart,"1. Navigate to summary
+2. View details",All selected tests prices total shown correctly,,,,,Cart API
+TC028,BookingSummaryScreen,applyCoupon,Apply valid coupon code,Unit,High,Not Started,Valid coupon entered,"1. Enter coupon code
+2. Click apply",Discount applied total price updated,,,,,Coupon API
+TC029,BookingSummaryScreen,applyCoupon,Apply invalid coupon,Unit,High,Not Started,Invalid coupon entered,"1. Enter invalid code
+2. Click apply",Error shown - Invalid or expired coupon,,,,,Coupon API
+TC030,BookingSummaryScreen,calculateTotal,Calculate total amount,Unit,High,Not Started,Cart has items,"1. View summary
+2. Check calculations",Subtotal + tax - discount = total correct,,,,,None
+TC031,AppointmentBooking,selectDate,Select appointment date,Unit,High,Not Started,User on booking screen,"1. Open calendar
+2. Select future date",Date selected and displayed,,,,,None
+TC032,AppointmentBooking,selectDate,Prevent past date selection,Unit,High,Not Started,User trying to select past date,"1. Open calendar
+2. Attempt past date",Past dates disabled cannot be selected,,,,,None
+TC033,AppointmentBooking,selectTimeSlot,Select time slot,Unit,High,Not Started,Date selected,"1. View available slots
+2. Select slot",Time slot selected booking time shown,,,,,Slot Availability API
+TC034,AppointmentBooking,selectTimeSlot,No slots available,Unit,Medium,Not Started,Date with no slots selected,"1. Select date
+2. Check slots",Message shown - No slots available for this date,,,,,Slot Availability API
+TC035,AppointmentBooking,selectAddress,Select service address,Unit,High,Not Started,User has saved addresses,"1. View addresses
+2. Select one",Address selected shown in booking,,,,,Address API
+TC036,AppointmentBooking,addNewAddress,Add new service address,Unit,High,Not Started,User on address selection,"1. Click add new
+2. Fill address form
+3. Save",New address saved and available,,,,,Address API
+TC037,AppointmentConfirmation,submitBooking,Confirm and submit booking,Unit,High,Not Started,All booking details filled,"1. Review details
+2. Click confirm",Booking created booking ID generated,,,,,Booking API
+TC038,AppointmentConfirmation,displayBookingDetails,Display confirmation details,Unit,High,Not Started,Booking submitted,"1. View confirmation
+2. Check details",All booking details QR code booking ID shown,,,,,None
+TC039,MyLabCartscreen,viewCartItems,View cart items,Unit,High,Not Started,Items in cart,"1. Navigate to cart
+2. View items",All cart items displayed with details,,,,,Cart API
+TC040,MyLabCartscreen,updateQuantity,Update test quantity,Unit,Medium,Not Started,Multiple quantity allowed,"1. Change quantity
+2. Update",Quantity updated price recalculated,,,,,Cart API
+TC041,MyLabCartscreen,clearCart,Clear all cart items,Unit,Medium,Not Started,Cart has items,"1. Click clear cart
+2. Confirm",All items removed cart is empty,,,,,Cart API
+TC042,PaymentDetailsCard,selectPaymentMethod,Select payment method,Unit,High,Not Started,Payment screen displayed,"1. View payment options
+2. Select method",Payment method selected,,,,,None
+TC043,PaymentDetailsCard,processPayment,Process successful payment,Unit,High,Not Started,Payment details entered,"1. Enter card details
+2. Submit payment",Payment processed successfully booking confirmed,,,,,Payment Gateway API
+TC044,PaymentDetailsCard,processPayment,Handle payment failure,Unit,High,Not Started,Invalid payment details,"1. Enter invalid details
+2. Submit",Error shown - Payment failed please try again,,,,,Payment Gateway API
+TC045,PaymentDetailsCard,validateCardDetails,Validate card number,Unit,High,Not Started,User entering card,"1. Enter card number
+2. Validate",Valid format accepted invalid rejected,,,,,None
+TC046,PaymentDetailsCard,validateCardDetails,Validate CVV,Unit,High,Not Started,User entering CVV,"1. Enter CVV
+2. Validate",3-4 digit CVV accepted others rejected,,,,,None
+TC047,ProfileScreen,viewProfile,Display user profile,Unit,High,Not Started,User logged in,"1. Navigate to profile
+2. View details",User info name phone email displayed,,,,,User Profile API
+TC048,ProfileScreen,updateProfile,Update profile information,Unit,High,Not Started,User on profile edit,"1. Edit profile fields
+2. Save changes",Profile updated successfully,,,,,Update Profile API
+TC049,ProfileScreen,uploadProfilePicture,Upload profile picture,Unit,Medium,Not Started,User on profile screen,"1. Click upload photo
+2. Select image
+3. Upload",Photo uploaded and displayed,,,,,File Upload API
+TC050,ManageMemberScreen,addMember,Add family member,Unit,High,Not Started,User on manage members,"1. Click add member
+2. Fill details
+3. Save",Member added to family list,,,,,Member API
+TC051,ManageMemberScreen,editMember,Edit member details,Unit,High,Not Started,Member exists,"1. Select member
+2. Edit details
+3. Save",Member details updated,,,,,Member API
+TC052,ManageMemberScreen,deleteMember,Delete family member,Unit,Medium,Not Started,Member exists,"1. Select member
+2. Click delete
+3. Confirm",Member removed from list,,,,,Member API
+TC053,ManageMemberScreen,viewMembersList,View all members,Unit,High,Not Started,Members added,"1. Navigate to members
+2. View list",All family members displayed,,,,,Member API
+TC054,ManageAddressScreen,addAddress,Add new address,Unit,High,Not Started,User on manage addresses,"1. Click add address
+2. Fill form
+3. Save",Address added to list,,,,,Address API
+TC055,ManageAddressScreen,editAddress,Edit existing address,Unit,High,Not Started,Address exists,"1. Select address
+2. Edit fields
+3. Save",Address updated,,,,,Address API
+TC056,ManageAddressScreen,deleteAddress,Delete address,Unit,Medium,Not Started,Address exists,"1. Select address
+2. Click delete
+3. Confirm",Address removed,,,,,Address API
+TC057,ManageAddressScreen,setDefaultAddress,Set default address,Unit,Medium,Not Started,Multiple addresses exist,"1. Select address
+2. Set as default",Address marked as default,,,,,Address API
+TC058,MapScreen,getCurrentLocation,Get current location,Unit,High,Not Started,Location permission granted,"1. Open map
+2. Get location",Current location shown on map,,,,,Geolocation Service
+TC059,MapScreen,getCurrentLocation,Handle location permission denied,Unit,High,Not Started,Location permission denied,"1. Request location
+2. Deny permission",Error shown - Location permission required,,,,,Geolocation Service
+TC060,MapScreen,searchLocation,Search for address,Unit,High,Not Started,User on map screen,"1. Enter address
+2. Search",Matching locations shown on map,,,,,Geocoding API
+TC061,MapScreen,selectLocationOnMap,Select location by pin,Unit,High,Not Started,Map displayed,"1. Drag map
+2. Place pin",Selected location coordinates captured,,,,,None
+TC062,AddAddressScreen,fillAddressForm,Fill address form,Unit,High,Not Started,User adding address,"1. Fill all fields
+2. Validate",All fields validated correctly,,,,,None
+TC063,AddAddressScreen,validateAddressFields,Required fields validation,Unit,High,Not Started,Empty fields submitted,"1. Leave fields empty
+2. Click save",Errors shown for required fields,,,,,None
+TC064,AddAddressScreen,saveAddress,Save address with location,Unit,High,Not Started,Valid form filled,"1. Complete form
+2. Select location
+3. Save",Address saved with coordinates,,,,,Address API Geocoding
+TC065,AddMembersScreen,addMemberForm,Fill member details,Unit,High,Not Started,User adding member,"1. Enter name age gender
+2. Enter relation
+3. Save",Member details validated and saved,,,,,Member API
+TC066,AddMembersScreen,validateMemberAge,Age validation,Unit,Medium,Not Started,Age field entry,"1. Enter invalid age
+2. Validate",Error shown for invalid age,,,,,None
+TC067,AddMembersScreen,selectRelation,Select member relation,Unit,Medium,Not Started,Relation dropdown,"1. Open dropdown
+2. Select relation",Relation selected and saved,,,,,None
+TC068,NotificationScreen,viewNotifications,View all notifications,Unit,High,Not Started,User has notifications,"1. Navigate to notifications
+2. View list",All notifications displayed with date,,,,,Notification API
+TC069,NotificationScreen,markAsRead,Mark notification as read,Unit,Medium,Not Started,Unread notifications exist,"1. Click notification
+2. Mark read",Notification marked as read,,,,,Notification API
+TC070,NotificationScreen,deleteNotification,Delete notification,Unit,Low,Not Started,Notifications exist,"1. Swipe notification
+2. Delete",Notification removed from list,,,,,Notification API
+TC071,SettingsScreen,changeLanguage,Switch language to Arabic,Unit,High,Not Started,User on settings,"1. Select language
+2. Choose Arabic",App language changed to Arabic,,,,,i18n Context
+TC072,SettingsScreen,changeLanguage,Switch language to English,Unit,High,Not Started,User on settings,"1. Select language
+2. Choose English",App language changed to English,,,,,i18n Context
+TC073,SettingsScreen,enableNotifications,Enable push notifications,Unit,Medium,Not Started,Notifications disabled,"1. Toggle notification switch
+2. Enable",Notifications enabled,,,,,Device Settings
+TC074,SettingsScreen,disableNotifications,Disable push notifications,Unit,Medium,Not Started,Notifications enabled,"1. Toggle notification switch
+2. Disable",Notifications disabled,,,,,Device Settings
+TC075,SettingsScreen,logout,User logout,Unit,High,Not Started,User logged in,"1. Click logout
+2. Confirm",User logged out navigated to login,,,,,Session Management
+TC076,BookingTestSummary,displayTestDetails,Display individual test details,Unit,High,Not Started,Test selected,"1. View test summary
+2. Check details",Test name price description parameters shown,,,,,Test Details API
+TC077,BookingTestSummary,displayPackageDetails,Display package details,Unit,High,Not Started,Package selected,"1. View package summary
+2. Check details",Package name tests included price shown,,,,,Package API
+TC078,BookingTestSummary,viewTestParameters,View test parameters,Unit,Medium,Not Started,Test with parameters,"1. Expand test
+2. View parameters",All test parameters listed,,,,,Test Details API
+TC079,IndividualtestsSection,browseTests,Browse individual tests,Unit,High,Not Started,Tests available,"1. Navigate to tests
+2. Browse list",Tests displayed with search filter,,,,,Tests API
+TC080,IndividualtestsSection,filterTests,Filter tests by category,Unit,Medium,Not Started,Multiple test categories,"1. Select category
+2. Filter",Tests filtered by selected category,,,,,Tests API
+TC081,IndividualtestsSection,searchTest,Search test by name,Unit,High,Not Started,User on tests screen,"1. Enter test name
+2. Search",Matching tests displayed,,,,,Search API
+TC082,PackageSection,browsePackages,Browse test packages,Unit,High,Not Started,Packages available,"1. Navigate to packages
+2. Browse list",Packages displayed with details,,,,,Packages API
+TC083,PackageSection,viewPackageDetails,View package details,Unit,High,Not Started,Package selected,"1. Click package
+2. View details",Package tests price description shown,,,,,Package API
+TC084,PackageSection,comparePackages,Compare packages,Unit,Low,Not Started,Multiple packages exist,"1. Select packages
+2. Compare",Comparison view shown,,,,,None
+TC085,SearchComponent,searchGlobal,Global search functionality,Unit,High,Not Started,User on search screen,"1. Enter search term
+2. Search",Tests packages results shown,,,,,Search API
+TC086,SearchComponent,clearSearch,Clear search input,Unit,Low,Not Started,Search term entered,"1. Enter text
+2. Click clear",Search cleared results reset,,,,,None
+TC087,SearchComponent,recentSearches,Show recent searches,Unit,Medium,Not Started,User performed searches,"1. Open search
+2. View recent",Recent search terms displayed,,,,,Local Storage
+TC088,InputField,validateEmail,Email input validation,Unit,High,Not Started,Email field present,"1. Enter invalid email
+2. Validate",Error shown - Invalid email format,,,,,None
+TC089,InputField,validatePhone,Phone input validation,Unit,High,Not Started,Phone field present,"1. Enter invalid phone
+2. Validate",Error shown - Invalid phone format,,,,,None
+TC090,InputField,validateRequired,Required field validation,Unit,High,Not Started,Required field empty,"1. Leave field empty
+2. Submit form",Error shown - Field is required,,,,,None
+TC091,DynamicDropdown,selectOption,Select dropdown option,Unit,High,Not Started,Dropdown with options,"1. Open dropdown
+2. Select option",Option selected value stored,,,,,None
+TC092,DynamicDropdown,searchDropdown,Search in dropdown,Unit,Medium,Not Started,Dropdown with many options,"1. Open dropdown
+2. Type search term",Matching options filtered,,,,,None
+TC093,DynamicDropdown,clearSelection,Clear dropdown selection,Unit,Low,Not Started,Option selected,"1. Click clear
+2. Reset",Selection cleared dropdown reset,,,,,None
+TC094,NetworkAlert,showOfflineAlert,Show offline network alert,Unit,High,Not Started,Network disconnected,"1. Disconnect network
+2. Use app",Alert shown - No internet connection,,,,,NetInfo
+TC095,NetworkAlert,showOnlineAlert,Show online network alert,Unit,Medium,Not Started,Network reconnected,"1. Reconnect network
+2. Resume",Alert shown - Back online,,,,,NetInfo
+TC096,NetworkAlert,retryRequest,Retry failed request,Unit,High,Not Started,Request failed offline,"1. Request fails
+2. Come online
+3. Retry",Request retried successfully,,,,,NetInfo API
+TC097,UploadComponent,uploadFile,Upload file successfully,Unit,High,Not Started,File selected,"1. Select file
+2. Upload",File uploaded success message shown,,,,,File Upload API
+TC098,UploadComponent,uploadFile,Handle upload failure,Unit,High,Not Started,Upload fails,"1. Select large file
+2. Upload",Error shown - Upload failed,,,,,File Upload API
+TC099,UploadComponent,validateFileType,Validate file type,Unit,Medium,Not Started,User selecting file,"1. Select invalid file type
+2. Attempt upload",Error shown - Invalid file type,,,,,None
+TC100,UploadComponent,validateFileSize,Validate file size,Unit,Medium,Not Started,Large file selected,"1. Select file > 5MB
+2. Attempt upload",Error shown - File too large,,,,,None
+TC101,PdfReport,viewPdfReport,View PDF report,Unit,High,Not Started,Report available,"1. Click view report
+2. Open PDF",PDF opens in viewer,,,,,PDF Viewer
+TC102,PdfReport,downloadPdfReport,Download PDF report,Unit,High,Not Started,Report available,"1. Click download
+2. Save",PDF downloaded to device,,,,,File System
+TC103,PdfReport,sharePdfReport,Share PDF report,Unit,Medium,Not Started,Report available,"1. Click share
+2. Select method",Share sheet opened,,,,,Share API
+TC104,TrendScreen,viewHealthTrends,View health trends,Unit,Medium,Not Started,User has test history,"1. Navigate to trends
+2. View charts",Health trends displayed in charts,,,,,Trends API
+TC105,TrendScreen,filterTrendsByDate,Filter trends by date range,Unit,Medium,Not Started,Trends displayed,"1. Select date range
+2. Filter",Trends filtered by selected dates,,,,,None
+TC106,TrendScreen,compareResults,Compare test results,Unit,Low,Not Started,Multiple test results exist,"1. Select tests
+2. Compare",Comparison chart shown,,,,,None
+TC107,utils.tsx,formatDate,Format date correctly,Unit,High,Not Started,Date object provided,"1. Call formatDate
+2. Check output",Date formatted as expected DD/MM/YYYY,,,,,None
+TC108,utils.tsx,validateEmail,Email validation utility,Unit,High,Not Started,Email string provided,"1. Call validateEmail
+2. Check result",Valid emails return true invalid return false,,,,,None
+TC109,utils.tsx,formatPhoneNumber,Format phone number,Unit,High,Not Started,Phone number provided,"1. Call formatPhoneNumber
+2. Check output",Phone formatted correctly +966XXXXXXXXX,,,,,None
+TC110,fileHelper.ts,getFileExtension,Get file extension,Unit,Medium,Not Started,File path provided,"1. Call getFileExtension
+2. Check result",Correct extension returned,,,,,None
+TC111,fileHelper.ts,validateFileType,Validate file type helper,Unit,Medium,Not Started,File provided,"1. Call validateFileType
+2. Check result",Valid types return true,,,,,None
+TC112,LanguageContext,switchLanguage,Switch language context,Unit,High,Not Started,App running,"1. Call switchLanguage
+2. Check state",Language state updated app re-renders,,,,,AsyncStorage
+TC113,LanguageContext,persistLanguage,Persist language preference,Unit,High,Not Started,Language changed,"1. Change language
+2. Restart app",Selected language persists,,,,,AsyncStorage
+TC114,Redux Store,getState,Get Redux state,Unit,Medium,Not Started,Store initialized,"1. Call getState
+2. Check state",Current state returned,,,,,None
+TC115,Redux Store,dispatch,Dispatch Redux action,Unit,High,Not Started,Action created,"1. Dispatch action
+2. Check state",State updated correctly,,,,,None
+TC116,Auth Slice,setUser,Set user in auth slice,Unit,High,Not Started,User data available,"1. Dispatch setUser
+2. Check state",User data stored in state,,,,,None
+TC117,Auth Slice,clearUser,Clear user on logout,Unit,High,Not Started,User logged in,"1. Dispatch clearUser
+2. Check state",User data cleared from state,,,,,None
+TC118,Booking Slice,addToCart,Add item to cart slice,Unit,High,Not Started,Item selected,"1. Dispatch addToCart
+2. Check state",Item added to cart in state,,,,,None
+TC119,Booking Slice,removeFromCart,Remove item from cart slice,Unit,High,Not Started,Item in cart,"1. Dispatch removeFromCart
+2. Check state",Item removed from cart state,,,,,None
+TC120,Booking Slice,clearCart,Clear cart slice,Unit,Medium,Not Started,Cart has items,"1. Dispatch clearCart
+2. Check state",Cart state empty,,,,,None

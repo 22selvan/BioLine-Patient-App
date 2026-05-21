@@ -1,0 +1,145 @@
+export const IMAGES = {
+  Logo: require('../assets/images/Logo.png'),
+  NEWLogo: require('../assets/images/newLogo.png'),
+  FlashLogo: require('../assets/images/FlashLogo.png'),
+  newLogo3X: require('../assets/images/newLogo3X.png'),
+  Calender: require('../assets/images/calender.png'),
+  Envelope: require('../assets/images/envelope.png'),
+  Phone: require('../assets/images/phone.png'),
+  User: require('../assets/images/user.png'),
+  Mask: require('../assets/images/mask.png'),
+  Eye: require('../assets/images/eye.png'),
+  Lock: require('../assets/images/lock.png'),
+  DownArrow: require('../assets/images/downArrow.png'),
+  LeftArrow: require('../assets/images/leftArrow.png'),
+  BottomHome: require('../assets/images/bottomHome.png'),
+  BottomProfile: require('../assets/images/bottomProfile.png'),
+  BottomCalender: require('../assets/images/bottomCalender.png'),
+  BottomTrend: require('../assets/images/bottomTrend.png'),
+  Cart: require('../assets/images/cart.png'),
+  Location: require('../assets/images/location.png'),
+  Notification: require('../assets/images/notification.png'),
+  SosAlert: require('../assets/images/sosAlert.png'),
+  Add: require('../assets/images/add.png'),
+  Search: require('../assets/images/search.png'),
+  SearchInsta: require('../assets/images/searchInsta.png'),
+  Doctor: require('../assets/images/doctor.png'),
+  Pancreatitis: require('../assets/images/pancreatitis.png'),
+  Fever: require('../assets/images/fever.png'),
+  Thyroid: require('../assets/images/thyroid.png'),
+  Urine: require('../assets/images/urine.png'),
+  UpArrow: require('../assets/images/upArrow.png'),
+  Telescope: require('../assets/images/telescope.png'),
+  ProfileImage: require('../assets/images/profileImage.png'),
+  Pen: require('../assets/images/pen.png'),
+  Settings: require('../assets/images/settings.png'),
+  ManageBranch: require('../assets/images/manageBranches.png'),
+  ManageMember: require('../assets/images/manageMembers.png'),
+  ManageAddress: require('../assets/images/manageAddress.png'),
+  AboutUs: require('../assets/images/aboutUs.png'),
+  ContactUs: require('../assets/images/contactUs.png'),
+  UserPen: require('../assets/images/userPen.png'),
+  Delete: require('../assets/images/delete.png'),
+  Rectangle_1: require('../assets/images/Rectangle1.png'),
+  Rectangle_2: require('../assets/images/Rectangle2.png'),
+  Rectangle_3: require('../assets/images/Rectangle3.png'),
+  Rectangle_4: require('../assets/images/Rectangle4.png'),
+  Rectangle_5: require('../assets/images/Rectangle5.png'),
+  Rectangle_6: require('../assets/images/Rectangle6.png'),
+  Timer: require('../assets/images/timer.png'),
+  Calendar: require('../assets/images/calendar1.png'),
+  selectedCalendar: require('../assets/images/selectedCalendar.png'),
+  unselectedCalendar: require('../assets/images/unselectedCalendar.png'),
+  Pdf: require('../assets/images/pdf.png'),
+  BookSummary: require('../assets/images/bookSummary.png'),
+  Star: require('../assets/images/star.png'),
+  water: require('../assets/images/water.png'),
+  check: require('../assets/images/check.png'),
+  close: require('../assets/images/close.png'),
+  Tea: require('../assets/images/Tea.png'),
+  bloodDrop: require('../assets/images/bloodDrop.png'),
+  food: require('../assets/images/food.png'),
+  back: require('../assets/images/back.png'),
+  Black: require('../assets/images/Black.png'),
+  NoData: require('../assets/images/NoData.png'),
+  Map: require('../assets/images/map.png'),
+  MapPin: require('../assets/images/mapPin.png'),
+  Ix_ai: require('../assets/images/ix_ai.png'),
+  Upload: require('../assets/images/upload.png'),
+  payment: require('../assets/images/payment.png'),
+  paymentGateway: require('../assets/images/paymentGateway.png'),
+  EyeOff: require('../assets/images/eye-off.png'),
+  ChevronLeft: require('../assets/images/chevron_right_solid_2.png'),
+  ChevronRight: require('../assets/images/chevron_right_solid_1.png'),
+  successPop: require('../assets/images/successPop.png'),
+  clipboard: require('../assets/images/clipboard.png'),
+  chart: require('../assets/images/chart.png'),
+  orientation: require('../assets/images/orientation.png'),
+  Del: require('../assets/images/del.png'),
+  Gallery1: require('../assets/images/gallery1.png'),
+  Gallery2: require('../assets/images/gallery2.png'),
+  Gallery3: require('../assets/images/gallery3.png'),
+  RoundGradient: require('../assets/images/roundGradient.png'),
+  Test: require('../assets/images/Test.png'),
+  Package: require('../assets/images/Package.png'),
+  download: require('../assets/images/download.png'),
+  checkpassword: require('../assets/images/checkpassword.png'),
+  SaudiRiyal: require('../assets/images/riyal.png'),
+  MapIcon: require('../assets/images/MapIcon.png'),
+  // New PNGs for Test Details screen
+  Food2: require('../assets/images/food2.png'),
+  Food1: require('../assets/images/food1.png'),
+  Water2: require('../assets/images/water2.png'),
+  Manual: require('../assets/images/manual.png'),
+  TestTube: require('../assets/images/testTube.png'),
+  TestTubeTest: require('../assets/images/testtubetest.png'),
+  KnowMore: require('../assets/images/knowmore.png'),
+  LanguageIcon: require('../assets/images/arabic1.png'),
+  Microscope: require('../assets/images/Microscope.png'),
+  Doctors: require('../assets/images/Doctors.png'),
+  GoogleLenIcon: require('../assets/images/GoogleLenIcon.png'),
+}
+
+
+import BigLogout from '../assets/images/bigLogout.svg';
+import Logout from '../assets/images/smallLogout.svg';
+import ContactUs from '../assets/images/contactUs.svg';
+import AboutUs from '../assets/images/aboutUs.svg';
+import ManageAddress from '../assets/images/manageAddress.svg';
+import ManageMembers from '../assets/images/manageMembers.svg';
+import ManageBranches from '../assets/images/manageBranches.svg';
+import RightIcon from '../assets/images/RightIcon.svg';
+import LeftIcon from '../assets/images/LeftIcon.svg';
+import GoogleLenIcon from '../assets/images/GoogleLenIcon.svg';
+import SosIcon from '../assets/images/SosIcon.svg';
+import CartIcon from '../assets/images/CartIcon.svg';
+import BellIcon from '../assets/images/BellIcon.svg';
+import Kidney from '../assets/images/Kidney.svg';
+// import WaterTicIcon from '../assets/images/WaterTicIcon.svg';
+// import FoodCrossIcon from '../assets/images/FoodCrossIcon.svg';
+// import TeaCrossIcon from '../assets/images/TeaCrossIcon.svg';
+import Close from '../assets/images/Close.svg';
+import WhatsApp from '../assets/images/whatsapp.svg';
+
+
+export const ICONS = {
+  BigLogout,
+  Logout,
+  ContactUs,
+  AboutUs,
+  ManageAddress,
+  ManageMembers,
+  ManageBranches,
+  RightIcon,
+  LeftIcon,
+  GoogleLenIcon,
+  SosIcon,
+  CartIcon,
+  BellIcon,
+  Kidney,
+  // WaterTicIcon,
+  // FoodCrossIcon,
+  // TeaCrossIcon,
+  Close,
+  WhatsApp,
+};

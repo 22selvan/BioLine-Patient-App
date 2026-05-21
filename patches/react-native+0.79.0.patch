@@ -1,0 +1,149 @@
+diff --git a/node_modules/react-native/scripts/cocoapods/codegen_utils.rb b/node_modules/react-native/scripts/cocoapods/codegen_utils.rb
+index 0000000..1111111 100644
+--- a/node_modules/react-native/scripts/cocoapods/codegen_utils.rb
++++ b/node_modules/react-native/scripts/cocoapods/codegen_utils.rb
+@@ -52,15 +52,37 @@ class CodegenUtils
+ 
+       relative_installation_root = Pod::Config.instance.installation_root.relative_path_from(Pathname.pwd)
+ 
+-      out = Pod::Executable.execute_command(
+-        'node',
+-        [
+-          "#{relative_installation_root}/#{react_native_path}/scripts/generate-codegen-artifacts.js",
+-          "-p", "#{app_path}",
+-          "-o", Pod::Config.instance.installation_root,
+-          "-t", "ios",
+-        ])
+-      Pod::UI.puts out;
++      codegen_failed = false
++      begin
++        out = Pod::Executable.execute_command(
++          'node',
++          [
++            "#{relative_installation_root}/#{react_native_path}/scripts/generate-codegen-artifacts.js",
++            "-p", "#{app_path}",
++            "-o", Pod::Config.instance.installation_root,
++            "-t", "ios",
++          ])
++        Pod::UI.puts out;
++      rescue => e
++        # Handle codegen errors gracefully (e.g., "Unknown prop type for environment: undefined")
++        error_message = e.message || e.to_s
++        if error_message.include?("Unknown prop type") || error_message.include?("environment") || error_message.include?("undefined")
++          codegen_failed = true
++          logger.warn("⚠ Codegen warning: #{error_message}")
++          logger.warn("⚠ Continuing pod install despite codegen error. Some codegen features may not work.")
++          logger.warn("⚠ This is usually caused by library compatibility issues. Consider updating your dependencies.")
++          # Generate ReactAppDependencyProvider files even if codegen fails
++          CodegenUtils.generate_app_dependency_provider_fallback(
++            relative_installation_root,
++            react_native_path,
++            codegen_output_dir,
++            logger
++          )
++        else
++          # Re-raise if it's a different error
++          raise e
++        end
++      end
+ 
+       CodegenUtils.set_react_codegen_discovery_done(true)
+     end
+@@ -104,6 +126,96 @@ class CodegenUtils
+       end
+     end
+ 
++    def self.generate_app_dependency_provider_fallback(
++      relative_installation_root,
++      react_native_path,
++      codegen_output_dir,
++      logger
++    )
++      require 'fileutils'
++      require 'json'
++      
++      ios_folder = Pod::Config.instance.installation_root.relative_path_from(Pathname.pwd)
++      codegen_path = File.join(ios_folder, codegen_output_dir)
++      FileUtils.mkdir_p(codegen_path)
++      
++      # Read React Native package.json for version and license
++      rn_package_json_path = File.join(relative_installation_root, react_native_path, 'package.json')
++      if File.exist?(rn_package_json_path)
++        rn_package_json = JSON.parse(File.read(rn_package_json_path))
++        rn_version = rn_package_json['version'] || '0.79.0'
++        rn_license = rn_package_json['license'] || 'MIT'
++      else
++        rn_version = '0.79.0'
++        rn_license = 'MIT'
++      end
++      
++      # Template paths
++      template_dir = File.join(relative_installation_root, react_native_path, 'scripts', 'codegen', 'templates')
++      h_template_path = File.join(template_dir, 'RCTAppDependencyProviderH.template')
++      mm_template_path = File.join(template_dir, 'RCTAppDependencyProviderMM.template')
++      podspec_template_path = File.join(template_dir, 'ReactAppDependencyProvider.podspec.template')
++      react_codegen_template_path = File.join(template_dir, 'ReactCodegen.podspec.template')
++      
++      # Generate header file
++      if File.exist?(h_template_path)
++        h_content = File.read(h_template_path)
++        h_output_path = File.join(codegen_path, 'RCTAppDependencyProvider.h')
++        File.write(h_output_path, h_content)
++        logger.puts("Generated fallback artifact: #{h_output_path}")
++      end
++      
++      # Generate implementation file
++      if File.exist?(mm_template_path)
++        mm_content = File.read(mm_template_path)
++        mm_output_path = File.join(codegen_path, 'RCTAppDependencyProvider.mm')
++        File.write(mm_output_path, mm_content)
++        logger.puts("Generated fallback artifact: #{mm_output_path}")
++      end
++      
++      # Generate ReactAppDependencyProvider podspec file
++      if File.exist?(podspec_template_path)
++        podspec_content = File.read(podspec_template_path)
++          .gsub('{react-native-version}', rn_version)
++          .gsub('{react-native-licence}', rn_license)
++        podspec_output_path = File.join(codegen_path, 'ReactAppDependencyProvider.podspec')
++        File.write(podspec_output_path, podspec_content)
++        logger.puts("Generated fallback podspec: #{podspec_output_path}")
++      end
++      
++      # Generate ReactCodegen podspec file (minimal version for fallback)
++      if File.exist?(react_codegen_template_path)
++        # For fallback, use empty input files and minimal script
++        input_files = '[]'
++        relative_rn_path = Pathname.new(File.join(relative_installation_root, react_native_path)).relative_path_from(Pathname.new(codegen_path)).to_s
++        relative_app_path = Pathname.new(ios_folder).relative_path_from(Pathname.new(codegen_path)).to_s
++        relative_app_path = '.' if relative_app_path.empty? || relative_app_path == '.'
++        
++        codegen_script = "<<-SCRIPT\n" +
++          "pushd \"$PODS_ROOT/../\" > /dev/null\n" +
++          "RCT_SCRIPT_POD_INSTALLATION_ROOT=$(pwd)\n" +
++          "popd >/dev/null\n" +
++          "\n" +
++          "export RCT_SCRIPT_RN_DIR=\"$RCT_SCRIPT_POD_INSTALLATION_ROOT/#{relative_rn_path}\"\n" +
++          "export RCT_SCRIPT_APP_PATH=\"$RCT_SCRIPT_POD_INSTALLATION_ROOT/#{relative_app_path}\"\n" +
++          "export RCT_SCRIPT_OUTPUT_DIR=\"$RCT_SCRIPT_POD_INSTALLATION_ROOT\"\n" +
++          "export RCT_SCRIPT_TYPE=\"withCodegenDiscovery\"\n" +
++          "\n" +
++          "SCRIPT_PHASES_SCRIPT=\"$RCT_SCRIPT_RN_DIR/scripts/react_native_pods_utils/script_phases.sh\"\n" +
++          "WITH_ENVIRONMENT=\"$RCT_SCRIPT_RN_DIR/scripts/xcode/with-environment.sh\"\n" +
++          "/bin/sh -c \"$WITH_ENVIRONMENT $SCRIPT_PHASES_SCRIPT\"\n" +
++          "SCRIPT"
++        
++        react_codegen_content = File.read(react_codegen_template_path)
++          .gsub('{react-native-version}', rn_version)
++          .gsub('{input-files}', input_files)
++          .gsub('{codegen-script}', codegen_script)
++        react_codegen_output_path = File.join(codegen_path, 'ReactCodegen.podspec')
++        File.write(react_codegen_output_path, react_codegen_content)
++        logger.puts("Generated fallback podspec: #{react_codegen_output_path}")
++      end
++    end
++
+     class UI
+       # ANSI escape codes for colors and formatting
+       CYAN = "\e[36m"
+

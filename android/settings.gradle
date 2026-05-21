@@ -1,0 +1,19 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+
+plugins { id("com.facebook.react.settings") }
+
+apply from: new File(settingsDir, "node-env.gradle")
+
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+    ex.autolinkLibrariesFromCommand(
+        [
+            resolveNpxBinary(),
+            "@react-native-community/cli",
+            "config",
+        ],
+    )
+}
+
+rootProject.name = 'BioLine_Patient'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')

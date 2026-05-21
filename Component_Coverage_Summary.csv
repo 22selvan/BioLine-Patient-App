@@ -1,0 +1,38 @@
+Component Name,File Path,Total Functions,Functions Tested,Functions Not Tested,Coverage %,Priority,Test IDs,Status,Assigned To,Comments
+LoginScreen,app/screen/LoginScreen.tsx,8,0,8,0%,High,"TC001,TC002,TC003,TC004,TC005",Not Started,,Critical authentication component
+SignUpWithOtpScreen,app/screen/SignUpWithOtpScreen.tsx,6,0,6,0%,High,"TC006,TC007,TC008",Not Started,,User registration flow
+OtpVerification,app/screen/OtpVerification.tsx,5,0,5,0%,High,"TC009,TC010,TC011,TC012",Not Started,,OTP verification critical
+OtpScreenNonLinkScreen,app/screen/OtpScreenNonLinkScreen.tsx,4,0,4,0%,High,TC013,Not Started,,Alternative OTP screen
+ForgotPasswordScreen,app/screen/ForgotPasswordScreen.tsx,5,0,5,0%,High,"TC014,TC015",Not Started,,Password recovery
+CreatePasswordScreen,app/screen/CreatePasswordScreen.tsx,6,0,6,0%,High,"TC016,TC017,TC018",Not Started,,Password creation validation
+HomeScreen,app/screen/HomeScreen.tsx,12,0,12,0%,High,"TC019,TC020,TC021",Not Started,,Main dashboard
+BookingScreen,app/screen/BookingScreen.tsx,15,0,15,0%,High,"TC022,TC023,TC024,TC025,TC026",Not Started,,Core booking functionality
+BookingSummaryScreen,app/screen/BookingSummaryScreen.tsx,10,0,10,0%,High,"TC027,TC028,TC029,TC030",Not Started,,Booking summary and pricing
+AppointmentBooking,app/components/Common/AppointmentBooking.tsx,12,0,12,0%,High,"TC031,TC032,TC033,TC034,TC035,TC036",Not Started,,Appointment scheduling
+AppointmentConfirmation,app/components/Common/AppointmentConfirmation.tsx,6,0,6,0%,High,"TC037,TC038",Not Started,,Booking confirmation
+MyLabCartscreen,app/components/Common/MyLabCartscreen.tsx,8,0,8,0%,High,"TC039,TC040,TC041",Not Started,,Shopping cart
+PaymentDetailsCard,app/components/Common/PaymentDetailsCard.tsx,10,0,10,0%,High,"TC042,TC043,TC044,TC045,TC046",Not Started,,Payment processing critical
+ProfileScreen,app/screen/ProfileScreen.tsx,8,0,8,0%,Medium,"TC047,TC048,TC049",Not Started,,User profile management
+ManageMemberScreen,app/screen/ManageMemberScreen.tsx,10,0,10,0%,High,"TC050,TC051,TC052,TC053",Not Started,,Family member management
+ManageAddressScreen,app/screen/ManageAddressScreen.tsx,10,0,10,0%,High,"TC054,TC055,TC056,TC057",Not Started,,Address management
+MapScreen,app/screen/MapScreen.tsx,8,0,8,0%,High,"TC058,TC059,TC060,TC061",Not Started,,Location services critical
+AddAddressScreen,app/screen/AddAddressScreen.tsx,7,0,7,0%,High,"TC062,TC063,TC064",Not Started,,Add address functionality
+AddMembersScreen,app/screen/AddMembersScreen.tsx,8,0,8,0%,High,"TC065,TC066,TC067",Not Started,,Add member functionality
+NotificationScreen,app/screen/NotificationScreen.tsx,6,0,6,0%,Medium,"TC068,TC069,TC070",Not Started,,Notifications
+SettingsScreen,app/screen/SettingsScreen.tsx,8,0,8,0%,Medium,"TC071,TC072,TC073,TC074,TC075",Not Started,,App settings
+BookingTestSummary,app/components/Common/BookingTestSummary.tsx,15,0,15,0%,High,"TC076,TC077,TC078",Not Started,,Test booking summary - 1387 lines
+IndividualtestsSection,app/components/Common/IndividualtestsSection.tsx,12,0,12,0%,High,"TC079,TC080,TC081",Not Started,,Individual tests listing
+PackageSection,app/components/Common/PackageSection.tsx,10,0,10,0%,High,"TC082,TC083,TC084",Not Started,,Package listing
+SearchComponent,app/components/Common/SearchComponent.tsx,8,0,8,0%,High,"TC085,TC086,TC087",Not Started,,Search functionality
+InputField,app/components/Common/InputField.tsx,6,0,6,0%,High,"TC088,TC089,TC090",Not Started,,Reusable input component
+DynamicDropdown,app/components/Common/DynamicDropdown.tsx,7,0,7,0%,Medium,"TC091,TC092,TC093",Not Started,,Reusable dropdown
+NetworkAlert,app/components/Common/NetworkAlert.tsx,5,0,5,0%,High,"TC094,TC095,TC096",Not Started,,Network connectivity handling
+UploadComponent,app/components/Common/UploadComponent.tsx,8,0,8,0%,Medium,"TC097,TC098,TC099,TC100",Not Started,,File upload
+PdfReport,app/components/Common/PdfReport.tsx,6,0,6,0%,Medium,"TC101,TC102,TC103",Not Started,,PDF handling
+TrendScreen,app/screen/TrendScreen.tsx,8,0,8,0%,Low,"TC104,TC105,TC106",Not Started,,Health trends visualization
+utils.tsx,app/utils/utils.tsx,10,0,10,0%,High,"TC107,TC108,TC109",Not Started,,Utility functions
+fileHelper.ts,app/utils/fileHelper.ts,6,0,6,0%,Medium,"TC110,TC111",Not Started,,File helper utilities
+LanguageContext,app/context/LanguageContext.tsx,5,0,5,0%,High,"TC112,TC113",Not Started,,i18n language management
+Redux Store,app/redux/Store.tsx,8,0,8,0%,High,"TC114,TC115",Not Started,,State management
+Auth Slice,app/redux/slice/AuthSlice.tsx,12,0,12,0%,High,"TC116,TC117",Not Started,,Authentication state
+Booking Slice,app/redux/slice/BookingSlice.tsx,15,0,15,0%,High,"TC118,TC119,TC120",Not Started,,Booking cart state

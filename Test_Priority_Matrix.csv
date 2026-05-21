@@ -1,0 +1,19 @@
+Priority Level,Module/Feature,Test Count,Business Impact,Risk Level,Dependencies,Execution Order,Estimated Effort (Hours),Notes
+P0 - Critical,Authentication Flow,18,Very High,High,Backend Auth API,1,12,Must test first - blocks all other features
+P0 - Critical,Payment Processing,5,Very High,High,Payment Gateway,8,8,Financial transactions - zero tolerance for bugs
+P0 - Critical,Booking Creation,15,Very High,High,"Cart, Auth, Payment",6,10,Core business functionality
+P1 - High,Appointment Scheduling,7,High,Medium,"Booking, Address",7,6,Critical for user experience
+P1 - High,Cart Management,8,High,Medium,Product Catalog,5,5,Essential for booking flow
+P1 - High,Location Services,7,High,High,Device Permissions,4,8,Required for home service
+P1 - High,Address Management,13,High,Medium,"Maps, Location",3,8,Required for service delivery
+P1 - High,Member Management,12,High,Low,Auth,9,6,Important for family bookings
+P1 - High,OTP Verification,6,High,High,SMS Service,2,6,Critical auth component
+P2 - Medium,Profile Management,8,Medium,Low,Auth,10,4,User convenience
+P2 - Medium,Search Functionality,6,Medium,Low,Search API,11,4,Improves user experience
+P2 - Medium,Network Handling,3,Medium,Medium,NetInfo,12,3,Important for reliability
+P2 - Medium,Settings,5,Medium,Low,Storage,15,3,User preferences
+P2 - Medium,File Upload,4,Medium,Medium,File API,13,4,Document management
+P3 - Low,Notifications,3,Low,Low,Push Service,16,2,Nice to have
+P3 - Low,PDF Reports,3,Low,Low,PDF Viewer,17,3,Report viewing
+P3 - Low,Health Trends,3,Low,Low,Charts API,18,4,Analytics feature
+P3 - Low,Common Components,18,Medium,Low,None,14,10,Reusable components - test incrementally

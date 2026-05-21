@@ -1,0 +1,13 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <!-- Disable forced dark mode so the app stays light even in system dark theme -->
+        <item name="android:forceDarkAllowed">false</item>
+        <!-- Keep status bar readable on light backgrounds -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+</resources>

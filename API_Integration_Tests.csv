@@ -1,0 +1,44 @@
+API Test ID,API Endpoint,HTTP Method,Test Scenario,Request Payload,Expected Status Code,Expected Response,Auth Required,Test Priority,Status,Dependencies,Comments
+API001,/api/auth/login,POST,Successful login with valid credentials,"{""phone"": ""+9665XXXXXXXX"", ""password"": ""Test@123""}",200,"{""token"": ""jwt_token"", ""user"": {...}}",No,High,Not Started,None,Authentication endpoint
+API002,/api/auth/login,POST,Login with invalid credentials,"{""phone"": ""+9665XXXXXXXX"", ""password"": ""wrong""}",401,"{""error"": ""Invalid credentials""}",No,High,Not Started,None,Error handling
+API003,/api/auth/send-otp,POST,Send OTP to valid phone,"{""phone"": ""+9665XXXXXXXX""}",200,"{""message"": ""OTP sent"", ""otp_id"": ""123""}",No,High,Not Started,None,OTP generation
+API004,/api/auth/verify-otp,POST,Verify correct OTP,"{""otp_id"": ""123"", ""otp"": ""1234""}",200,"{""verified"": true, ""token"": ""jwt""}",No,High,Not Started,API003,OTP verification
+API005,/api/auth/verify-otp,POST,Verify incorrect OTP,"{""otp_id"": ""123"", ""otp"": ""0000""}",400,"{""error"": ""Invalid OTP""}",No,High,Not Started,API003,OTP error handling
+API006,/api/auth/signup,POST,Create new user account,"{""phone"": ""+9665XXXXXXXX"", ""name"": ""Test User""}",201,"{""user"": {...}, ""token"": ""jwt""}",No,High,Not Started,None,User registration
+API007,/api/auth/forgot-password,POST,Request password reset,"{""phone"": ""+9665XXXXXXXX""}",200,"{""message"": ""OTP sent""}",No,High,Not Started,None,Password reset flow
+API008,/api/auth/reset-password,POST,Reset password with OTP,"{""otp_id"": ""123"", ""password"": ""New@123""}",200,"{""message"": ""Password updated""}",No,High,Not Started,API007,Complete password reset
+API009,/api/tests,GET,Get all available tests,"{}",200,"{""tests"": [{...}]}",Yes,High,Not Started,API001,Fetch tests catalog
+API010,/api/tests/{id},GET,Get specific test details,"{}",200,"{""test"": {...}}",Yes,High,Not Started,API009,Test details
+API011,/api/packages,GET,Get all test packages,"{}",200,"{""packages"": [{...}]}",Yes,High,Not Started,API001,Fetch packages
+API012,/api/packages/{id},GET,Get specific package details,"{}",200,"{""package"": {...}}",Yes,High,Not Started,API011,Package details
+API013,/api/cart/add,POST,Add test to cart,"{""test_id"": ""123"", ""quantity"": 1}",200,"{""cart"": {...}}",Yes,High,Not Started,API001,Add to cart
+API014,/api/cart,GET,Get cart items,"{}",200,"{""cart"": {...}}",Yes,High,Not Started,API013,View cart
+API015,/api/cart/remove,DELETE,Remove item from cart,"{""item_id"": ""123""}",200,"{""cart"": {...}}",Yes,High,Not Started,API013,Remove from cart
+API016,/api/cart/clear,DELETE,Clear entire cart,"{}",200,"{""message"": ""Cart cleared""}",Yes,Medium,Not Started,API013,Clear cart
+API017,/api/booking/slots,GET,Get available time slots,"{""date"": ""2026-01-20""}",200,"{""slots"": [{...}]}",Yes,High,Not Started,API001,Slot availability
+API018,/api/booking/create,POST,Create new booking,"{""cart_id"": ""123"", ""slot_id"": ""456"", ""address_id"": ""789""}",201,"{""booking"": {...}}",Yes,High,Not Started,"API013,API017",Create booking
+API019,/api/booking/{id},GET,Get booking details,"{}",200,"{""booking"": {...}}",Yes,High,Not Started,API018,View booking
+API020,/api/booking/cancel,POST,Cancel booking,"{""booking_id"": ""123"", ""reason"": ""test""}",200,"{""message"": ""Booking cancelled""}",Yes,High,Not Started,API018,Cancel booking
+API021,/api/payment/process,POST,Process payment,"{""booking_id"": ""123"", ""payment_method"": ""card"", ""amount"": 100}",200,"{""payment"": {...}, ""status"": ""success""}",Yes,High,Not Started,API018,Payment processing
+API022,/api/payment/verify,POST,Verify payment status,"{""payment_id"": ""123""}",200,"{""status"": ""completed""}",Yes,High,Not Started,API021,Payment verification
+API023,/api/coupon/validate,POST,Validate coupon code,"{""code"": ""SAVE20"", ""cart_total"": 100}",200,"{""valid"": true, ""discount"": 20}",Yes,Medium,Not Started,API013,Coupon validation
+API024,/api/coupon/apply,POST,Apply coupon to cart,"{""code"": ""SAVE20"", ""cart_id"": ""123""}",200,"{""cart"": {...}}",Yes,Medium,Not Started,API023,Apply discount
+API025,/api/profile,GET,Get user profile,"{}",200,"{""user"": {...}}",Yes,Medium,Not Started,API001,Fetch profile
+API026,/api/profile,PUT,Update user profile,"{""name"": ""Updated Name"", ""email"": ""test@test.com""}",200,"{""user"": {...}}",Yes,Medium,Not Started,API001,Update profile
+API027,/api/profile/upload-photo,POST,Upload profile picture,"{""image"": ""base64...""}",200,"{""photo_url"": ""https://...""}",Yes,Low,Not Started,API001,Profile photo
+API028,/api/members,GET,Get family members,"{}",200,"{""members"": [{...}]}",Yes,High,Not Started,API001,List members
+API029,/api/members,POST,Add family member,"{""name"": ""Member Name"", ""age"": 30, ""relation"": ""spouse""}",201,"{""member"": {...}}",Yes,High,Not Started,API001,Add member
+API030,/api/members/{id},PUT,Update member details,"{""name"": ""Updated Name""}",200,"{""member"": {...}}",Yes,High,Not Started,API029,Update member
+API031,/api/members/{id},DELETE,Delete family member,"{}",200,"{""message"": ""Member deleted""}",Yes,Medium,Not Started,API029,Delete member
+API032,/api/addresses,GET,Get saved addresses,"{}",200,"{""addresses"": [{...}]}",Yes,High,Not Started,API001,List addresses
+API033,/api/addresses,POST,Add new address,"{""street"": ""..."", ""city"": ""..."", ""lat"": 0, ""lng"": 0}",201,"{""address"": {...}}",Yes,High,Not Started,API001,Add address
+API034,/api/addresses/{id},PUT,Update address,"{""street"": ""Updated Street""}",200,"{""address"": {...}}",Yes,High,Not Started,API033,Update address
+API035,/api/addresses/{id},DELETE,Delete address,"{}",200,"{""message"": ""Address deleted""}",Yes,Medium,Not Started,API033,Delete address
+API036,/api/notifications,GET,Get all notifications,"{}",200,"{""notifications"": [{...}]}",Yes,Medium,Not Started,API001,Fetch notifications
+API037,/api/notifications/{id},PUT,Mark notification as read,"{""read"": true}",200,"{""notification"": {...}}",Yes,Low,Not Started,API036,Update notification
+API038,/api/search,GET,Search tests and packages,"{""query"": ""blood""}",200,"{""results"": [{...}]}",Yes,High,Not Started,API001,Search functionality
+API039,/api/reports,GET,Get user test reports,"{}",200,"{""reports"": [{...}]}",Yes,Medium,Not Started,API001,Fetch reports
+API040,/api/reports/{id}/download,GET,Download PDF report,"{}",200,PDF file,Yes,Medium,Not Started,API039,Download report
+API041,/api/trends,GET,Get health trends data,"{""period"": ""6months""}",200,"{""trends"": [{...}]}",Yes,Low,Not Started,API001,Trends data
+API042,/api/geo/reverse,POST,Reverse geocode coordinates,"{""lat"": 24.7136, ""lng"": 46.6753}",200,"{""address"": ""...""}",Yes,High,Not Started,API001,Get address from coords
+API043,/api/geo/search,GET,Search locations,"{""query"": ""Riyadh""}",200,"{""locations"": [{...}]}",Yes,High,Not Started,API001,Location search

@@ -1,0 +1,198 @@
+  $ /usr/local/bin/node -p require.resolve(       'react-native/scripts/react_native_pods.rb',       {paths: [process.argv[1]]},     ) /Users/apple/Bioline_patient/ios
+  /Users/apple/Bioline_patient/node_modules/react-native/scripts/react_native_pods.rb
+  $ /usr/local/bin/node -p require.resolve(       'react-native-permissions/scripts/setup.rb',       {paths: [process.argv[1]]},     ) /Users/apple/Bioline_patient/ios
+  /Users/apple/Bioline_patient/node_modules/react-native-permissions/scripts/setup.rb
+-- SK_GRAPHITE detection: no marker file, assuming OFF
+-- SK_GRAPHITE: OFF
+Found 32 modules for target `Bioline_patient`
+link_native_modules! {ios_packages: [{configurations: [], name: "@react-native-async-storage/async-storage", root: "/Users/apple/Bioline_patient/node_modules/@react-native-async-storage/async-storage", path: "../node_modules/@react-native-async-storage/async-storage", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-async-storage/async-storage/RNCAsyncStorage.podspec", script_phases: []}, {configurations: [], name: "@react-native-community/checkbox", root: "/Users/apple/Bioline_patient/node_modules/@react-native-community/checkbox", path: "../node_modules/@react-native-community/checkbox", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-community/checkbox/RNCCheckbox.podspec", script_phases: []}, {configurations: [], name: "@react-native-community/datetimepicker", root: "/Users/apple/Bioline_patient/node_modules/@react-native-community/datetimepicker", path: "../node_modules/@react-native-community/datetimepicker", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-community/datetimepicker/RNDateTimePicker.podspec", script_phases: []}, {configurations: [], name: "@react-native-community/geolocation", root: "/Users/apple/Bioline_patient/node_modules/@react-native-community/geolocation", path: "../node_modules/@react-native-community/geolocation", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-community/geolocation/react-native-geolocation.podspec", script_phases: []}, {configurations: [], name: "@react-native-community/netinfo", root: "/Users/apple/Bioline_patient/node_modules/@react-native-community/netinfo", path: "../node_modules/@react-native-community/netinfo", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-community/netinfo/react-native-netinfo.podspec", script_phases: []}, {configurations: [], name: "@react-native-masked-view/masked-view", root: "/Users/apple/Bioline_patient/node_modules/@react-native-masked-view/masked-view", path: "../node_modules/@react-native-masked-view/masked-view", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-masked-view/masked-view/RNCMaskedView.podspec", script_phases: []}, {configurations: [], name: "@react-native-picker/picker", root: "/Users/apple/Bioline_patient/node_modules/@react-native-picker/picker", path: "../node_modules/@react-native-picker/picker", podspec_path: "/Users/apple/Bioline_patient/node_modules/@react-native-picker/picker/RNCPicker.podspec", script_phases: []}, {configurations: [], name: "@shopify/react-native-skia", root: "/Users/apple/Bioline_patient/node_modules/@shopify/react-native-skia", path: "../node_modules/@shopify/react-native-skia", podspec_path: "/Users/apple/Bioline_patient/node_modules/@shopify/react-native-skia/react-native-skia.podspec", script_phases: []}, {configurations: [], name: "react-native-blob-util", root: "/Users/apple/Bioline_patient/node_modules/react-native-blob-util", path: "../node_modules/react-native-blob-util", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-blob-util/react-native-blob-util.podspec", script_phases: []}, {configurations: [], name: "react-native-date-picker", root: "/Users/apple/Bioline_patient/node_modules/react-native-date-picker", path: "../node_modules/react-native-date-picker", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-date-picker/react-native-date-picker.podspec", script_phases: []}, {configurations: [], name: "react-native-device-info", root: "/Users/apple/Bioline_patient/node_modules/react-native-device-info", path: "../node_modules/react-native-device-info", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-device-info/RNDeviceInfo.podspec", script_phases: []}, {configurations: [], name: "react-native-file-viewer", root: "/Users/apple/Bioline_patient/node_modules/react-native-file-viewer", path: "../node_modules/react-native-file-viewer", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-file-viewer/RNFileViewer.podspec", script_phases: []}, {configurations: [], name: "react-native-fs", root: "/Users/apple/Bioline_patient/node_modules/react-native-fs", path: "../node_modules/react-native-fs", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-fs/RNFS.podspec", script_phases: []}, {configurations: [], name: "react-native-geocoder-reborn", root: "/Users/apple/Bioline_patient/node_modules/react-native-geocoder-reborn", path: "../node_modules/react-native-geocoder-reborn", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-geocoder-reborn/react-native-geocoder-reborn.podspec", script_phases: []}, {configurations: [], name: "react-native-geolocation-service", root: "/Users/apple/Bioline_patient/node_modules/react-native-geolocation-service", path: "../node_modules/react-native-geolocation-service", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-geolocation-service/react-native-geolocation-service.podspec", script_phases: []}, {configurations: [], name: "react-native-gesture-handler", root: "/Users/apple/Bioline_patient/node_modules/react-native-gesture-handler", path: "../node_modules/react-native-gesture-handler", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-gesture-handler/RNGestureHandler.podspec", script_phases: []}, {configurations: [], name: "react-native-image-picker", root: "/Users/apple/Bioline_patient/node_modules/react-native-image-picker", path: "../node_modules/react-native-image-picker", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-image-picker/react-native-image-picker.podspec", script_phases: []}, {configurations: [], name: "react-native-linear-gradient", root: "/Users/apple/Bioline_patient/node_modules/react-native-linear-gradient", path: "../node_modules/react-native-linear-gradient", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-linear-gradient/BVLinearGradient.podspec", script_phases: []}, {configurations: [], name: "react-native-localize", root: "/Users/apple/Bioline_patient/node_modules/react-native-localize", path: "../node_modules/react-native-localize", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-localize/RNLocalize.podspec", script_phases: []}, {configurations: [], name: "react-native-maps", root: "/Users/apple/Bioline_patient/node_modules/react-native-maps", path: "../node_modules/react-native-maps", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-maps/react-native-maps.podspec", script_phases: []}, {configurations: [], name: "react-native-orientation-locker", root: "/Users/apple/Bioline_patient/node_modules/react-native-orientation-locker", path: "../node_modules/react-native-orientation-locker", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-orientation-locker/react-native-orientation-locker.podspec", script_phases: []}, {configurations: [], name: "react-native-pdf", root: "/Users/apple/Bioline_patient/node_modules/react-native-pdf", path: "../node_modules/react-native-pdf", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-pdf/react-native-pdf.podspec", script_phases: []}, {configurations: [], name: "react-native-permissions", root: "/Users/apple/Bioline_patient/node_modules/react-native-permissions", path: "../node_modules/react-native-permissions", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-permissions/RNPermissions.podspec", script_phases: []}, {configurations: [], name: "react-native-reanimated", root: "/Users/apple/Bioline_patient/node_modules/react-native-reanimated", path: "../node_modules/react-native-reanimated", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-reanimated/RNReanimated.podspec", script_phases: []}, {configurations: [], name: "react-native-render-html", root: "/Users/apple/Bioline_patient/node_modules/react-native-render-html", path: "../node_modules/react-native-render-html", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-render-html/react-native-render-html.podspec", script_phases: []}, {configurations: [], name: "react-native-restart", root: "/Users/apple/Bioline_patient/node_modules/react-native-restart", path: "../node_modules/react-native-restart", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-restart/react-native-restart.podspec", script_phases: []}, {configurations: [], name: "react-native-safe-area-context", root: "/Users/apple/Bioline_patient/node_modules/react-native-safe-area-context", path: "../node_modules/react-native-safe-area-context", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-safe-area-context/react-native-safe-area-context.podspec", script_phases: []}, {configurations: [], name: "react-native-screens", root: "/Users/apple/Bioline_patient/node_modules/react-native-screens", path: "../node_modules/react-native-screens", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-screens/RNScreens.podspec", script_phases: []}, {configurations: [], name: "react-native-share", root: "/Users/apple/Bioline_patient/node_modules/react-native-share", path: "../node_modules/react-native-share", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-share/RNShare.podspec", script_phases: []}, {configurations: [], name: "react-native-spinkit", root: "/Users/apple/Bioline_patient/node_modules/react-native-spinkit", path: "../node_modules/react-native-spinkit", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-spinkit/react-native-spinkit.podspec", script_phases: []}, {configurations: [], name: "react-native-svg", root: "/Users/apple/Bioline_patient/node_modules/react-native-svg", path: "../node_modules/react-native-svg", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-svg/RNSVG.podspec", script_phases: []}, {configurations: [], name: "react-native-webview", root: "/Users/apple/Bioline_patient/node_modules/react-native-webview", path: "../node_modules/react-native-webview", podspec_path: "/Users/apple/Bioline_patient/node_modules/react-native-webview/react-native-webview.podspec", script_phases: []}], ios_project_root_path: "/Users/apple/Bioline_patient/ios", react_native_path: "../node_modules/react-native"}
+-- SK_GRAPHITE detection: no marker file, assuming OFF
+-- SK_GRAPHITE: OFF
+Auto-linking React Native modules for target `Bioline_patient`: BVLinearGradient, RNCAsyncStorage, RNCCheckbox, RNCMaskedView, RNCPicker, RNDateTimePicker, RNDeviceInfo, RNFS, RNFileViewer, RNGestureHandler, RNLocalize, RNPermissions, RNReanimated, RNSVG, RNScreens, RNShare, react-native-blob-util, react-native-date-picker, react-native-geocoder-reborn, react-native-geolocation, react-native-geolocation-service, react-native-image-picker, react-native-maps, react-native-netinfo, react-native-orientation-locker, react-native-pdf, react-native-render-html, react-native-restart, react-native-safe-area-context, react-native-skia, react-native-spinkit, and react-native-webview
+Framework build type is static framework
+Configuring the target with the New Architecture
+  $ /usr/local/bin/node ./../node_modules/react-native/scripts/generate-codegen-artifacts.js -p /Users/apple/Bioline_patient/ios/.. -o /Users/apple/Bioline_patient/ios -t ios
+  [36m[1m[Codegen][0m Analyzing /Users/apple/Bioline_patient/package.json[0m
+  [36m[1m[Codegen][0m [33mSearching for codegen-enabled libraries in the app.[0m
+  [36m[1m[Codegen][0m [33mThe "codegenConfig" field is not defined in package.json. Assuming there is nothing to generate at the app level.[0m
+  [36m[1m[Codegen][0m [33mSearching for codegen-enabled libraries in the project dependencies.[0m
+  [36m[1m[Codegen][0m Found @react-native-async-storage/async-storage[0m
+  [36m[1m[Codegen][0m Found @react-native-community/datetimepicker[0m
+  [36m[1m[Codegen][0m Found @react-native-community/geolocation[0m
+  [36m[1m[Codegen][0m Found @react-native-picker/picker[0m
+  [36m[1m[Codegen][0m Found @shopify/react-native-skia[0m
+  [36m[1m[Codegen][0m Found react-native[0m
+  [36m[1m[Codegen][0m Found react-native-blob-util[0m
+  [36m[1m[Codegen][0m Found react-native-date-picker[0m
+  [36m[1m[Codegen][0m Found react-native-gesture-handler[0m
+  [36m[1m[Codegen][0m Found react-native-image-picker[0m
+  [36m[1m[Codegen][0m Found react-native-localize[0m
+  [36m[1m[Codegen][0m Found react-native-maps[0m
+  [36m[1m[Codegen][0m Found react-native-pdf[0m
+  [36m[1m[Codegen][0m Found react-native-permissions[0m
+  [36m[1m[Codegen][0m Found react-native-reanimated[0m
+  [36m[1m[Codegen][0m Found react-native-safe-area-context[0m
+  [36m[1m[Codegen][0m Found react-native-screens[0m
+  [36m[1m[Codegen][0m Found react-native-share[0m
+  [36m[1m[Codegen][0m Found react-native-svg[0m
+  [36m[1m[Codegen][0m Found react-native-webview[0m
+  [36m[1m[Codegen][0m [33mSearching for codegen-enabled libraries in react-native.config.js[0m
+  [36m[1m[Codegen][0m Processing rnasyncstorage[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for rnasyncstorage[0m
+  [36m[1m[Codegen][0m Processing RNDateTimePickerCGen[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, visionos for RNDateTimePickerCGen[0m
+  [36m[1m[Codegen][0m Processing RNCGeolocationSpec[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, visionos for RNCGeolocationSpec[0m
+  [36m[1m[Codegen][0m Processing rnpicker[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos for rnpicker[0m
+  [36m[1m[Codegen][0m Processing rnskia[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos for rnskia[0m
+  [36m[1m[Codegen][0m Processing FBReactNativeSpec[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Processing rncore[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Processing ReactNativeBlobUtilSpec[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios for ReactNativeBlobUtilSpec[0m
+  [36m[1m[Codegen][0m Processing RNDatePickerSpecs[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios for RNDatePickerSpecs[0m
+  [36m[1m[Codegen][0m Processing rngesturehandler_codegen[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for rngesturehandler_codegen[0m
+  [36m[1m[Codegen][0m Processing RNImagePickerSpec[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios for RNImagePickerSpec[0m
+  [36m[1m[Codegen][0m Processing RNLocalizeSpec[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for RNLocalizeSpec[0m
+  [36m[1m[Codegen][0m Processing RNMapsSpecs[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios for RNMapsSpecs[0m
+  [36m[1m[Codegen][0m Processing rnpdf[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, tvos for rnpdf[0m
+  [36m[1m[Codegen][0m Processing RNPermissionsSpec[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, tvos for RNPermissionsSpec[0m
+  [36m[1m[Codegen][0m Processing rnreanimated[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for rnreanimated[0m
+  [36m[1m[Codegen][0m Processing safeareacontext[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for safeareacontext[0m
+  [36m[1m[Codegen][0m Processing rnscreens[0m
+  [36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+  [36m[1m[Codegen][0m Supported Apple platforms: ios, tvos, visionos for rnscreens[0m
+  [36m[1m[Codegen][0m Error: Unknown prop type for "environment": "undefined"[0m
+  [36m[1m[Codegen][0m [33mDone.[0m
+
+[!] Invalid `Podfile` file: [!] /usr/local/bin/node ./../node_modules/react-native/scripts/generate-codegen-artifacts.js -p /Users/apple/Bioline_patient/ios/.. -o /Users/apple/Bioline_patient/ios -t ios
+
+[36m[1m[Codegen][0m Analyzing /Users/apple/Bioline_patient/package.json[0m
+[36m[1m[Codegen][0m [33mSearching for codegen-enabled libraries in the app.[0m
+[36m[1m[Codegen][0m [33mThe "codegenConfig" field is not defined in package.json. Assuming there is nothing to generate at the app level.[0m
+[36m[1m[Codegen][0m [33mSearching for codegen-enabled libraries in the project dependencies.[0m
+[36m[1m[Codegen][0m Found @react-native-async-storage/async-storage[0m
+[36m[1m[Codegen][0m Found @react-native-community/datetimepicker[0m
+[36m[1m[Codegen][0m Found @react-native-community/geolocation[0m
+[36m[1m[Codegen][0m Found @react-native-picker/picker[0m
+[36m[1m[Codegen][0m Found @shopify/react-native-skia[0m
+[36m[1m[Codegen][0m Found react-native[0m
+[36m[1m[Codegen][0m Found react-native-blob-util[0m
+[36m[1m[Codegen][0m Found react-native-date-picker[0m
+[36m[1m[Codegen][0m Found react-native-gesture-handler[0m
+[36m[1m[Codegen][0m Found react-native-image-picker[0m
+[36m[1m[Codegen][0m Found react-native-localize[0m
+[36m[1m[Codegen][0m Found react-native-maps[0m
+[36m[1m[Codegen][0m Found react-native-pdf[0m
+[36m[1m[Codegen][0m Found react-native-permissions[0m
+[36m[1m[Codegen][0m Found react-native-reanimated[0m
+[36m[1m[Codegen][0m Found react-native-safe-area-context[0m
+[36m[1m[Codegen][0m Found react-native-screens[0m
+[36m[1m[Codegen][0m Found react-native-share[0m
+[36m[1m[Codegen][0m Found react-native-svg[0m
+[36m[1m[Codegen][0m Found react-native-webview[0m
+[36m[1m[Codegen][0m [33mSearching for codegen-enabled libraries in react-native.config.js[0m
+[36m[1m[Codegen][0m Processing rnasyncstorage[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for rnasyncstorage[0m
+[36m[1m[Codegen][0m Processing RNDateTimePickerCGen[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, visionos for RNDateTimePickerCGen[0m
+[36m[1m[Codegen][0m Processing RNCGeolocationSpec[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, visionos for RNCGeolocationSpec[0m
+[36m[1m[Codegen][0m Processing rnpicker[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos for rnpicker[0m
+[36m[1m[Codegen][0m Processing rnskia[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos for rnskia[0m
+[36m[1m[Codegen][0m Processing FBReactNativeSpec[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Processing rncore[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Processing ReactNativeBlobUtilSpec[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios for ReactNativeBlobUtilSpec[0m
+[36m[1m[Codegen][0m Processing RNDatePickerSpecs[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios for RNDatePickerSpecs[0m
+[36m[1m[Codegen][0m Processing rngesturehandler_codegen[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for rngesturehandler_codegen[0m
+[36m[1m[Codegen][0m Processing RNImagePickerSpec[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios for RNImagePickerSpec[0m
+[36m[1m[Codegen][0m Processing RNLocalizeSpec[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for RNLocalizeSpec[0m
+[36m[1m[Codegen][0m Processing RNMapsSpecs[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios for RNMapsSpecs[0m
+[36m[1m[Codegen][0m Processing rnpdf[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, tvos for rnpdf[0m
+[36m[1m[Codegen][0m Processing RNPermissionsSpec[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, tvos for RNPermissionsSpec[0m
+[36m[1m[Codegen][0m Processing rnreanimated[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for rnreanimated[0m
+[36m[1m[Codegen][0m Processing safeareacontext[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, macos, tvos, visionos for safeareacontext[0m
+[36m[1m[Codegen][0m Processing rnscreens[0m
+[36m[1m[Codegen][0m [33mSearching for podspec in the project dependencies.[0m
+[36m[1m[Codegen][0m Supported Apple platforms: ios, tvos, visionos for rnscreens[0m
+[36m[1m[Codegen][0m Error: Unknown prop type for "environment": "undefined"[0m
+[36m[1m[Codegen][0m [33mDone.[0m
+.
+
+ #  from /Users/apple/Bioline_patient/ios/Podfile:37
+ #  -------------------------------------------
+ #  
+ >    use_react_native!(
+ #      :path => react_native_path,
+ #  -------------------------------------------
+
+/usr/local/lib/ruby/gems/3.4.0/gems/cocoapods-core-1.14.3/lib/cocoapods-core/podfile.rb:335:in 'block in Pod::Podfile.from_ruby'
+/usr/local/lib/ruby/gems/3.4.0/gems/cocoapods-core-1.14.3/lib/cocoapods-core/podfile.rb:50:in 'BasicObject#instance_eval'
+/usr/local/lib/ruby/gems/3.4.0/gems/cocoapods-core-1.14.3/lib/cocoapods-core/podfile.rb:50:in 'Pod::Podfile#initialize'
+/usr/local/lib/ruby/gems/3.4.0/gems/cocoapods-core-1.14.3/lib/cocoapods-core/podfile.rb:327:in 'Class#new'
+/usr/local/lib/ruby/gems/3.4.0/gems/cocoapods-core-1.14.3/lib/cocoapods-core/podfile.rb:327:in 'Pod::Podfile.from_ruby'
+/usr/local/lib/ruby/gems/3.4.0/gems/cocoapods-core-1.14.3/lib/cocoapods-core/podfile.rb:293:in 'Pod::Podfile.from_file'
+/Users/apple/.gem/ruby/3.4.0/gems/cocoapods-1.14.3/lib/cocoapods/config.rb:206:in 'Pod::Config#podfile'
+/Users/apple/.gem/ruby/3.4.0/gems/cocoapods-1.14.3/lib/cocoapods/command.rb:160:in 'Pod::Command#verify_podfile_exists!'
+/Users/apple/.gem/ruby/3.4.0/gems/cocoapods-1.14.3/lib/cocoapods/command/install.rb:46:in 'Pod::Command::Install#run'
+/usr/local/lib/ruby/gems/3.4.0/gems/claide-1.1.0/lib/claide/command.rb:334:in 'CLAide::Command.run'
+/Users/apple/.gem/ruby/3.4.0/gems/cocoapods-1.14.3/lib/cocoapods/command.rb:52:in 'Pod::Command.run'
+/Users/apple/.gem/ruby/3.4.0/gems/cocoapods-1.14.3/bin/pod:55:in '<top (required)>'
+/usr/local/lib/ruby/gems/3.4.0/bin/pod:25:in 'Kernel#load'
+/usr/local/lib/ruby/gems/3.4.0/bin/pod:25:in '<main>'

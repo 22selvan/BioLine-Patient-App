@@ -1,0 +1,18 @@
+diff --git a/node_modules/react-native-maps/ios/AirMaps/RNMapsMarkerView.mm b/node_modules/react-native-maps/ios/AirMaps/RNMapsMarkerView.mm
+index 1234567..abcdefg 100644
+--- a/node_modules/react-native-maps/ios/AirMaps/RNMapsMarkerView.mm
++++ b/node_modules/react-native-maps/ios/AirMaps/RNMapsMarkerView.mm
+@@ -6,6 +6,7 @@
+ //
+ //
+ 
++#ifdef RCT_NEW_ARCH_ENABLED
+ #import "RNMapsMarkerView.h"
+ #import "AIRMap.h"
+ #import "AIRMapMarker.h"
+@@ -437,3 +438,5 @@ Class<RCTComponentViewProtocol> RNMapsMarkerCls(void)
+ {
+     return RNMapsMarkerView.class;
+ }
++
++#endif

@@ -1,0 +1,237 @@
+diff --git a/node_modules/react-native-moyasar-sdk/src/localizations/i18n.ts b/node_modules/react-native-moyasar-sdk/src/localizations/i18n.ts
+index a5643a1..f41eed6 100644
+--- a/node_modules/react-native-moyasar-sdk/src/localizations/i18n.ts
++++ b/node_modules/react-native-moyasar-sdk/src/localizations/i18n.ts
+@@ -82,6 +82,12 @@ const resources = {
+ // App language is currently supported for new arch only, system language for the old arch
+ // TODO: Check 'https://www.npmjs.com/package/i18next-browser-languagedetector' when supporting web
+ export function getCurrentLang(): string {
++  // Prefer app-set i18next language when available (common in RN apps that allow in-app language switching).
++  // This SDK and the host app typically share the same i18next singleton instance.
++  if (i18n.isInitialized && i18n.language) {
++    return i18n.language.substring(0, 2) || 'en';
++  }
++
+   let lang: string | null | undefined;
+ 
+   // iOS old arch
+diff --git a/node_modules/react-native-moyasar-sdk/src/models/payment_config.ts b/node_modules/react-native-moyasar-sdk/src/models/payment_config.ts
+index 0c80263..b114187 100644
+--- a/node_modules/react-native-moyasar-sdk/src/models/payment_config.ts
++++ b/node_modules/react-native-moyasar-sdk/src/models/payment_config.ts
+@@ -23,6 +23,8 @@ export class PaymentConfig {
+   samsungPay?: SamsungPayConfig;
+   applyCoupon?: boolean;
+   splits?: PaymentSplit[] | null;
++  /** Optional. URL to redirect to after 3DS (e.g. your domain to avoid sdk.moyasar.com DNS issues). */
++  callbackUrl?: string | null;
+ 
+   /**
+    * Constructs a new PaymentConfig instance with the provided settings.
+@@ -63,6 +65,7 @@ export class PaymentConfig {
+     samsungPay,
+     applyCoupon = true,
+     splits,
++    callbackUrl,
+   }: {
+     givenId?: string | null;
+     publishableApiKey: string;
+@@ -79,6 +82,7 @@ export class PaymentConfig {
+     samsungPay?: SamsungPayConfig;
+     applyCoupon?: boolean;
+     splits?: PaymentSplit[] | null;
++    callbackUrl?: string | null;
+   }) {
+     assert(
+       publishableApiKey.length > 0,
+@@ -120,5 +124,6 @@ export class PaymentConfig {
+     this.samsungPay = samsungPay;
+     this.applyCoupon = applyCoupon;
+     this.splits = splits;
++    this.callbackUrl = callbackUrl;
+   }
+ }
+diff --git a/node_modules/react-native-moyasar-sdk/src/services/credit_card_payment_service.ts b/node_modules/react-native-moyasar-sdk/src/services/credit_card_payment_service.ts
+index 284123e..2c7c63f 100644
+--- a/node_modules/react-native-moyasar-sdk/src/services/credit_card_payment_service.ts
++++ b/node_modules/react-native-moyasar-sdk/src/services/credit_card_payment_service.ts
+@@ -116,7 +116,7 @@ export class CreditCardPaymentService {
+       description: paymentConfig.description,
+       metadata: paymentConfig.metadata,
+       source: creditCardRequestSource,
+-      callbackUrl: 'https://sdk.moyasar.com/return',
++      callbackUrl: paymentConfig.callbackUrl ?? 'https://sdk.moyasar.com/return',
+       applyCoupon: paymentConfig.applyCoupon,
+       splits: paymentConfig.splits,
+     });
+@@ -159,7 +159,7 @@ export class CreditCardPaymentService {
+       month: creditCardRequestSource.month,
+       year: creditCardRequestSource.year,
+       baseUrl: paymentConfig.baseUrl,
+-      callbackUrl: 'https://sdk.moyasar.com/return',
++      callbackUrl: paymentConfig.callbackUrl ?? 'https://sdk.moyasar.com/return',
+       metadata: paymentConfig.metadata,
+     });
+ 
+diff --git a/node_modules/react-native-moyasar-sdk/src/views/credit_card.tsx b/node_modules/react-native-moyasar-sdk/src/views/credit_card.tsx
+index 432aeb2..d17642e 100644
+--- a/node_modules/react-native-moyasar-sdk/src/views/credit_card.tsx
++++ b/node_modules/react-native-moyasar-sdk/src/views/credit_card.tsx
+@@ -68,12 +68,16 @@ export function CreditCard({
+     };
+   }, []);
+ 
++  const callbackUrl =
++    paymentConfig.callbackUrl ?? 'https://sdk.moyasar.com/return';
++
+   return isWebviewVisible ? (
+     <WebviewPaymentAuth
+       transactionUrl={
+         (paymentService.payment?.source as CreditCardResponseSource)
+           .transactionUrl
+       }
++      callbackUrl={callbackUrl}
+       onWebviewPaymentAuthResult={(webviewPaymentResponse) => {
+         if (paymentService.payment) {
+           paymentService.payment.status = webviewPaymentResponse.status as any;
+diff --git a/node_modules/react-native-moyasar-sdk/src/views/apple_pay.tsx b/node_modules/react-native-moyasar-sdk/src/views/apple_pay.tsx
+index 1111111..2222222 100644
+--- a/node_modules/react-native-moyasar-sdk/src/views/apple_pay.tsx
++++ b/node_modules/react-native-moyasar-sdk/src/views/apple_pay.tsx
+@@ -15,13 +15,16 @@
+   NetworkError,
+ } from '../models/errors/moyasar_errors';
+ import type { ResultCallback } from '../models/payment_result';
++import { PaymentResponse } from '../models/api/api_responses/payment_response';
++import { PaymentStatus } from '../models/payment_status';
+ 
+ // TODO: Move to service module
++/** @returns true when Moyasar reports `paid` (PassKit should receive success completion). */
+ export async function onApplePayResponse(
+   token: any,
+   paymentConfig: PaymentConfig,
+   onPaymentResult: ResultCallback
+-) {
++): Promise<boolean> {
+   const source = new ApplePayRequestSource({
+     applePayToken: token,
+     manualPayment: paymentConfig.applePay?.manual,
+@@ -48,19 +51,33 @@
+       paymentConfig.publishableApiKey
+     );
+ 
+-    onPaymentResult(paymentResponse);
++    try {
++      onPaymentResult(paymentResponse);
++    } catch (callbackErr) {
++      errorLog(`Moyasar SDK: onPaymentResult threw: ${callbackErr}`);
++    }
++
++    return (
++      paymentResponse instanceof PaymentResponse &&
++      paymentResponse.status === PaymentStatus.paid
++    );
+   } catch (error) {
+     errorLog(`Moyasar SDK: Failed to pay with Apple Pay, ${error}`);
+ 
+-    if (isMoyasarError(error)) {
+-      onPaymentResult(error);
+-    } else {
+-      onPaymentResult(
+-        new NetworkError(
+-          'Moyasar SDK: An error occured error while processing an Apple Pay payment'
+-        )
+-      );
++    try {
++      if (isMoyasarError(error)) {
++        onPaymentResult(error);
++      } else {
++        onPaymentResult(
++          new NetworkError(
++            'Moyasar SDK: An error occured error while processing an Apple Pay payment'
++          )
++        );
++      }
++    } catch (callbackErr) {
++      errorLog(`Moyasar SDK: onPaymentResult threw: ${callbackErr}`);
+     }
++    return false;
+   }
+ }
+ 
+@@ -127,36 +144,55 @@
+             `Moyasar SDK: Apple Pay request: ${JSON.stringify(applePayPaymentRequest)}`
+           );
+ 
++          const safeComplete = async (
++            paymentResponse: any,
++            status: 'success' | 'failure'
++          ) => {
++            try {
++              await paymentResponse.complete(status);
++            } catch (completeErr) {
++              errorLog(
++                `Moyasar SDK: Apple Pay complete(${status}) failed: ${completeErr}`
++              );
++            }
++          };
++
+           applePayPaymentRequest
+             .show()
+             .then(async (paymentResponse: any) => {
+               debugLog('Moyasar SDK: Got Apple Pay response');
+ 
+-              if (paymentResponse.details.paymentData) {
+-                await onApplePayResponse(
+-                  paymentResponse.details.paymentData,
+-                  paymentConfig,
+-                  onPaymentResult
+-                );
++              try {
++                if (paymentResponse.details.paymentData) {
++                  const paid = await onApplePayResponse(
++                    paymentResponse.details.paymentData,
++                    paymentConfig,
++                    onPaymentResult
++                  );
++                  await safeComplete(
++                    paymentResponse,
++                    paid ? 'success' : 'failure'
++                  );
++                } else {
++                  errorLog(
++                    'Moyasar SDK: Apple Pay token is null, please use a physical device in order to test Apple Pay'
++                  );
++                  await safeComplete(paymentResponse, 'failure');
+ 
+-                // TODO: Better handle completion based on `onApplePayResponse` response
+-                paymentResponse.complete('success');
+-              } else {
+-                errorLog(
+-                  'Moyasar SDK: Apple Pay token is null, please use a physical device in order to test Apple Pay'
+-                );
+-                paymentResponse.complete('failure');
+-
+-                onPaymentResult(
+-                  new GeneralError(
+-                    'Moyasar SDK: Apple Pay token is null, are you using a Simulator? Please file a bug report if you are not'
+-                  )
+-                );
++                  onPaymentResult(
++                    new GeneralError(
++                      'Moyasar SDK: Apple Pay token is null, are you using a Simulator? Please file a bug report if you are not'
++                    )
++                  );
++                }
++              } catch (flowErr) {
++                errorLog(`Moyasar SDK: Apple Pay flow error: ${flowErr}`);
++                await safeComplete(paymentResponse, 'failure');
+               }
+             })
+             .catch((error: any) => {
+-              // TODO: Should we call the `onPaymentResult` callback here?
+               errorLog(`Moyasar SDK: Apple Pay payment error: ${error}`);
++              applePayPaymentRequest.abort().catch(() => {});
+             });
+         }}
+       />
